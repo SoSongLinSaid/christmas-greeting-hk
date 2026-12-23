@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#17101d">
+  <meta name="color-scheme" content="light">
+  <title>鳌拜圣诞老人｜圣诞搞事处</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="snow-layer" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="圣诞搞事处首页"><span class="brand-mark">✦</span> 圣诞搞事处 <small>CHRISTMAS CHAOS DEPT.</small></a>
+    <button class="music-button" id="musicToggle" type="button" aria-pressed="false"><span class="music-icon">♫</span><span id="musicLabel">开启背景音乐</span></button>
+  </header>
+
+  <main>
+    <section class="hero" id="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">今年圣诞 · 由我话事</p>
+        <h1>鳌拜圣诞老人<br><span>驾到！</span></h1>
+        <p class="hero-sub">边个未收到礼物？企好，等我审下先。</p>
+        <button class="primary-button" id="enterButton" type="button">接受圣诞审判 <span>→</span></button>
+        <p class="tiny-note">建议打开声音 · 手机体验已优化</p>
+      </div>
+      <div class="hero-photo-wrap">
+        <div class="stamp">北极特派<br>钦差大臣</div>
+        <img class="hero-photo" src="assets/images/aobai-santa.jpg" alt="鳌拜圣诞老人">
+        <div class="photo-caption">MERRY CHRISTMAS，识做啦！</div>
+        <span class="spark spark-one">✦</span><span class="spark spark-two">✧</span>
+      </div>
+      <div class="scroll-hint">向下滑 · 睇下有咩搞 <span>↓</span></div>
+    </section>
+
+    <section class="scene intro-scene" id="scene">
+      <div class="section-heading">
+        <p class="eyebrow">SCENE 01 / 北极临时法庭</p>
+        <h2>喂，过来。<em>有嘢问你。</em></h2>
+        <p>今年表现如何？唔好讲大话，我有名单。</p>
+      </div>
+
+      <div class="dialogue-card">
+        <div class="character-row">
+          <div class="paper-character aobai-character" aria-label="鳌拜卡通人物">
+            <div class="char-hat">✦</div><div class="char-head">
+              <i class="brow left"></i><i class="brow right"></i><i class="eye left"></i><i class="eye right"></i>
+              <div class="nose"></div><div class="mouth" id="aobaiMouth"></div>
+            </div><div class="char-beard"></div><div class="char-body"></div>
+          </div>
+          <div class="speech-wrap">
+            <div class="speaker">鳌拜圣诞老人</div>
+            <div class="speech-bubble" id="speechBubble" aria-live="polite">今年有冇乖乖？讲真话，唔好逼我查账。</div>
+            <div class="dialogue-controls">
+              <button class="secondary-button" id="nextLine" type="button">下一句 <span>→</span></button>
+              <span class="line-count" id="lineCount">01 / 04</span>
+            </div>
+          </div>
+        </div>
+        <div class="dialogue-footer"><span class="live-dot"></span> 鳌拜正在发言 · 请勿打断领导讲话</div>
+      </div>
+    </section>
+
+    <section class="scene verdict-scene">
+      <div class="section-heading">
+        <p class="eyebrow">SCENE 02 / 年度表现评估</p>
+        <h2>你今年的表现，<em>我睇到晒。</em></h2>
+        <p>选择一个最符合你现况的答案，唔使怕丑。</p>
+      </div>
+      <div class="choice-grid">
+        <button class="choice-card" data-reply="努力工作型：日日返工，日日想辞职。鳌拜批准你放假三日！" type="button"><span class="choice-emoji">💼</span><b>努力工作型</b><small>人返到公司，个魂未返。</small></button>
+        <button class="choice-card" data-reply="省钱失败型：讲好不买，结果购物车比人生规划还满。罚你收一个神秘礼物！" type="button"><span class="choice-emoji">🛍️</span><b>省钱失败型</b><small>月头富豪，月尾吃风。</small></button>
+        <button class="choice-card" data-reply="恋爱脑型：钱可以迟点赚，圣诞礼物不能迟到。鳌拜表示：有前途！" type="button"><span class="choice-emoji">💘</span><b>恋爱脑型</b><small>自己可以穷，另一半不能输。</small></button>
+        <button class="choice-card" data-reply="躺平冠军型：没有躺赢，但成功躺了一整年。鳌拜颁你一个参与奖！" type="button"><span class="choice-emoji">🛌</span><b>躺平冠军型</b><small>主打一个随缘，拒绝内耗。</small></button>
+      </div>
+      <div class="reaction" id="reaction" role="status">👆 选一个，等鳌拜给你判词。</div>
+    </section>
+
+    <section class="finale" id="finale">
+      <div class="finale-inner">
+        <p class="eyebrow">SCENE 03 / 圣旨到</p>
+        <h2>恭喜你，<br><span>今年有礼物！</span></h2>
+        <p>唔好开心住。礼物系咪惊喜，要拆开先知。</p>
+        <button class="gift-button" id="giftButton" type="button"><span class="gift-icon">🎁</span> 拆开神秘礼物</button>
+        <div class="gift-result" id="giftResult" hidden>
+          <div class="result-seal">御赐</div>
+          <h3>圣诞快乐！</h3>
+          <p>愿你新一年：钱袋有料、工作少事、睡眠充足、烦恼自动退朝。</p>
+          <p class="result-small">—— 鳌拜圣诞老人亲笔（应该啦）</p>
+        </div>
+      </div>
+      <div class="finale-deco">HO HO HO<br>唔好搞我</div>
+    </section>
+  </main>
+
+  <footer><span>圣诞搞事处 © 2026</span><span>北极公文编号：AOB-1225</span></footer>
+  <audio id="bgMusic" src="assets/audio/christmas-jazz.mp3" preload="auto" loop playsinline></audio>
+  <script src="js/script.js"></script>
+</body>
+</html>
