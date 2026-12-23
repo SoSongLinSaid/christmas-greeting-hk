@@ -68,3 +68,29 @@ footer{display:flex;justify-content:space-between;padding:0 25px 25px;color:#9f8
   .character-row{align-items:center}
   .paper-character.aobai-character{max-width:220px}
 }
+
+
+/* Final mobile correction: compact two-column character/dialogue composition */
+@media(max-width:700px){
+  #scene.intro-scene{padding:64px 14px 54px;max-width:100%;width:100%;box-sizing:border-box}
+  #scene .section-heading{margin-bottom:24px;padding:0 4px}
+  #scene .dialogue-card{width:100%;max-width:100%;padding:16px;box-sizing:border-box;overflow:visible}
+  #scene .character-row{display:grid!important;grid-template-columns:minmax(96px,31%) minmax(0,1fr);align-items:center;gap:12px;min-height:0}
+  #scene .paper-character.aobai-character{width:100%;height:auto;aspect-ratio:11/12;min-width:0;max-width:132px;flex:none;margin:0!important;transform-origin:center center}
+  #scene .aobai-cartoon{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+  #scene .aobai-character .mouth{left:50%;top:67%;width:12%;height:5%;border-width:1.5px}
+  #scene .speech-wrap{width:100%;min-width:0;max-width:100%;margin:0}
+  #scene .speaker{font-size:12px;line-height:1.35;margin:0 0 8px}
+  #scene .speech-bubble{width:100%;min-width:0;min-height:0;padding:12px 13px;font-size:clamp(14px,3.9vw,17px);line-height:1.55;border-radius:14px;overflow-wrap:anywhere;box-sizing:border-box}
+  #scene .dialogue-controls{display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin-top:12px}
+  #scene .secondary-button{font-size:12px;padding:9px 13px}
+  #scene .line-count{font-size:10px}
+  #scene .dialogue-footer{margin-top:18px;padding-top:11px;font-size:10px}
+}
+@media(max-width:360px){
+  #scene.intro-scene{padding-left:10px;padding-right:10px}
+  #scene .dialogue-card{padding:12px}
+  #scene .character-row{grid-template-columns:minmax(82px,29%) minmax(0,1fr);gap:9px}
+  #scene .speech-bubble{font-size:13px;padding:10px;line-height:1.5}
+  #scene .secondary-button{font-size:11px;padding:8px 10px}
+}
