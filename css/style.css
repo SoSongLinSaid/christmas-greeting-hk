@@ -21,3 +21,5 @@ footer{display:flex;justify-content:space-between;padding:0 25px 25px;color:#9f8
 .star-left{left:-19px;top:22%}.star-right{right:-18px;top:56%;font-size:25px}
 .gift-result{overflow:visible}
 @media(max-width:700px){.floating-photo-stage{width:min(88%,290px);margin:22px auto 26px}.floating-santa-photo{max-height:350px}.gift-result{padding:21px 16px}}
+
+.hero-joke{margin-top:7px!important;color:#f5c85d!important;font-weight:700}

@@ -34,3 +34,5 @@ No backend or build step is required.
 - Scene 1 dialogue has stronger Hong Kong-style workplace, money, and late-night scrolling jokes.
 - Scene 2 choices have punchier Malaysian Chinese / Cantonese-flavoured roasts.
 - The supplied portrait is stored at `assets/images/lin-snow-santa.jpg`.
+
+- Opening hero now credits Austin as the host inviting Aobai Santa and a mystery guest to send Christmas greetings.
