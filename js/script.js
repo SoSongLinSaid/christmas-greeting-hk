@@ -34,6 +34,7 @@ function setMusicState(playing) {
 }
 
 function setMouth(openAmount = 0) {
+  if (!mouth) return;
   const amount = Math.max(0, Math.min(1, openAmount));
   mouth.style.setProperty("--mouth-open", amount.toFixed(3));
   mouth.classList.toggle("mouth-open", amount > 0.12);
