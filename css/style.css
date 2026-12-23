@@ -33,3 +33,38 @@ footer{display:flex;justify-content:space-between;padding:0 25px 25px;color:#9f8
 .aobai-character .mouth.mouth-open{box-shadow:0 1px 0 #100c11}
 @media(max-width:700px){.paper-character.aobai-character{width:165px;height:185px;flex:0 0 165px;margin-left:-8px;margin-right:-8px;transform-origin:center}.aobai-character .mouth{border-width:1.5px}}
 @media(max-width:370px){.paper-character.aobai-character{margin:-5px auto 0;transform:scale(.88)}}
+
+
+/* Responsive Scene 1 layout: preserve character proportions and prevent cramped dialogue */
+.dialogue-card{width:100%;box-sizing:border-box}
+.character-row{min-width:0}
+.paper-character.aobai-character{box-sizing:border-box;aspect-ratio:11/12;height:auto;flex:0 0 clamp(160px,22vw,220px);width:clamp(160px,22vw,220px)}
+.aobai-character .aobai-cartoon{width:100%;height:100%;object-fit:contain;object-position:center}
+.speech-wrap{min-width:0;max-width:100%}
+.speech-bubble{box-sizing:border-box;overflow-wrap:anywhere;word-break:normal}
+
+@media(max-width:700px){
+  .scene.intro-scene{padding-left:16px;padding-right:16px}
+  .dialogue-card{padding:clamp(16px,4.5vw,24px);border-radius:22px}
+  .character-row{display:flex;flex-direction:column;align-items:stretch;gap:18px;min-height:0}
+  .paper-character.aobai-character{width:min(56vw,190px);height:auto;aspect-ratio:11/12;flex:0 0 auto;margin:0 auto;transform-origin:center;animation:bob 2.4s ease-in-out infinite}
+  .aobai-character .aobai-cartoon{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+  .aobai-character .mouth{left:50%;top:67%;width:12%;height:5%;border-width:2px}
+  .speech-wrap{width:100%;min-width:0}
+  .speaker{font-size:13px;margin-bottom:9px}
+  .speech-bubble{width:100%;min-height:0;padding:16px 18px;font-size:clamp(16px,4.6vw,20px);line-height:1.55;border-radius:17px}
+  .dialogue-controls{flex-wrap:wrap;gap:12px;margin-top:14px}
+  .secondary-button{font-size:13px;padding:11px 17px}
+  .line-count{font-size:12px}
+  .dialogue-footer{font-size:11px;line-height:1.5}
+}
+@media(max-width:380px){
+  .scene.intro-scene{padding-left:13px;padding-right:13px}
+  .dialogue-card{padding:15px}
+  .paper-character.aobai-character{width:min(54vw,170px)}
+  .speech-bubble{font-size:16px;padding:14px 15px}
+}
+@media(min-width:701px){
+  .character-row{align-items:center}
+  .paper-character.aobai-character{max-width:220px}
+}
