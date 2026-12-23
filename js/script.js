@@ -6,6 +6,7 @@ const nextLine = document.getElementById("nextLine");
 const speechBubble = document.getElementById("speechBubble");
 const lineCount = document.getElementById("lineCount");
 const mouth = document.getElementById("aobaiMouth");
+const characterStatus = document.getElementById("characterStatus");
 
 const dialogue = [
   "今年有冇乖乖？讲真话。我手上有你全年消费记录，唔好扮清高。",
@@ -16,48 +17,128 @@ const dialogue = [
   "算啦，圣诞节唔审你啦。礼物照收，明年继续努力扮大人！"
 ];
 let dialogueIndex = 0;
-let musicStarted = false;
+let audioContext = null;
+let analyser = null;
+let audioSource = null;
+let audioFrame = 0;
+let speechTimer = 0;
+let speakingUntil = 0;
+const waveform = new Uint8Array(1024);
 
 function setMusicState(playing) {
   musicToggle.setAttribute("aria-pressed", String(playing));
   musicLabel.textContent = playing ? "音乐播放中" : "开启背景音乐";
+  if (characterStatus) {
+    characterStatus.textContent = playing ? "鳌拜正在跟随音乐摇摆" : "鳌拜正在待机 · 等音乐响起";
+  }
 }
+
+function setMouth(openAmount = 0) {
+  const amount = Math.max(0, Math.min(1, openAmount));
+  mouth.style.setProperty("--mouth-open", amount.toFixed(3));
+  mouth.classList.toggle("mouth-open", amount > 0.12);
+}
+
+function setupAudioAnalyser() {
+  if (analyser) return;
+  const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+  if (!AudioContextClass) return;
+  audioContext = new AudioContextClass();
+  analyser = audioContext.createAnalyser();
+  analyser.fftSize = 1024;
+  analyser.smoothingTimeConstant = 0.72;
+  audioSource = audioContext.createMediaElementSource(music);
+  audioSource.connect(analyser);
+  analyser.connect(audioContext.destination);
+}
+
+function startMusicMouthAnimation() {
+  if (!analyser || audioFrame) return;
+  const animate = () => {
+    audioFrame = requestAnimationFrame(animate);
+    if (music.paused || music.ended) {
+      setMouth(0);
+      cancelAnimationFrame(audioFrame);
+      audioFrame = 0;
+      return;
+    }
+    analyser.getByteTimeDomainData(waveform);
+    let sum = 0;
+    for (let i = 0; i < waveform.length; i++) {
+      const sample = (waveform[i] - 128) / 128;
+      sum += sample * sample;
+    }
+    const rms = Math.sqrt(sum / waveform.length);
+    const energy = Math.max(0, Math.min(1, (rms - 0.012) * 10.5));
+    const pulse = energy > 0.045 ? 0.18 + energy * 0.82 : 0;
+    const dialogueBoost = performance.now() < speakingUntil ? 0.42 : 0;
+    setMouth(Math.max(pulse, dialogueBoost));
+  };
+  animate();
+}
+
 async function playMusic() {
   try {
+    setupAudioAnalyser();
+    if (audioContext && audioContext.state === "suspended") await audioContext.resume();
     music.volume = 0.72;
     music.muted = false;
     await music.play();
-    musicStarted = true;
     setMusicState(true);
+    startMusicMouthAnimation();
   } catch (error) {
     setMusicState(false);
     musicLabel.textContent = "点此播放音乐";
+    console.error("Unable to start background music:", error);
   }
 }
+
 function pauseMusic() {
   music.pause();
+  setMouth(0);
   setMusicState(false);
 }
-musicToggle.addEventListener("click", () => {
-  if (music.paused) playMusic();
-  else pauseMusic();
-});
-music.addEventListener("playing", () => setMusicState(true));
-music.addEventListener("pause", () => setMusicState(false));
-music.addEventListener("error", () => {
-  setMusicState(false);
-  musicLabel.textContent = "找不到音乐文件";
-});
 
 function animateMouth(duration = 1500) {
-  mouth.classList.add("talking");
-  window.setTimeout(() => mouth.classList.remove("talking"), duration);
+  speakingUntil = performance.now() + duration;
+  if (!analyser || music.paused) {
+    clearInterval(speechTimer);
+    let open = false;
+    speechTimer = window.setInterval(() => {
+      open = !open;
+      setMouth(open ? 0.72 : 0.08);
+    }, 150);
+    window.setTimeout(() => {
+      clearInterval(speechTimer);
+      if (music.paused) setMouth(0);
+    }, duration);
+  }
 }
+
 function speakCurrentLine() {
   speechBubble.textContent = dialogue[dialogueIndex];
   lineCount.textContent = `${String(dialogueIndex + 1).padStart(2, "0")} / ${String(dialogue.length).padStart(2, "0")}`;
   animateMouth(Math.max(1100, dialogue[dialogueIndex].length * 65));
 }
+
+musicToggle.addEventListener("click", () => {
+  if (music.paused) playMusic();
+  else pauseMusic();
+});
+music.addEventListener("playing", () => {
+  setMusicState(true);
+  startMusicMouthAnimation();
+});
+music.addEventListener("pause", () => {
+  setMusicState(false);
+  setMouth(0);
+});
+music.addEventListener("ended", () => setMouth(0));
+music.addEventListener("error", () => {
+  setMusicState(false);
+  musicLabel.textContent = "找不到音乐文件";
+});
+
 nextLine.addEventListener("click", () => {
   dialogueIndex = (dialogueIndex + 1) % dialogue.length;
   speakCurrentLine();
@@ -86,5 +167,5 @@ document.getElementById("giftButton").addEventListener("click", () => {
   result.scrollIntoView({ behavior: "smooth", block: "nearest" });
 });
 
-// Respect browser autoplay rules: music starts from the visitor's deliberate button tap.
 setMusicState(false);
+setMouth(0);
