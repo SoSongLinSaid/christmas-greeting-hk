@@ -94,3 +94,36 @@ footer{display:flex;justify-content:space-between;padding:0 25px 25px;color:#9f8
   #scene .speech-bubble{font-size:13px;padding:10px;line-height:1.5}
   #scene .secondary-button{font-size:11px;padding:8px 10px}
 }
+
+
+/* Scene 1 photo replacement: use the uploaded portrait without SVG overlays */
+.paper-character.aobai-character.aobai-photo-frame{
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  border-radius:10px;
+  overflow:hidden;
+  animation:none!important;
+  transform:none!important;
+}
+.aobai-photo{
+  position:absolute;
+  inset:0;
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  object-position:center;
+  border-radius:10px;
+}
+@media(max-width:700px){
+  #scene .paper-character.aobai-character.aobai-photo-frame{
+    width:100%;
+    height:auto;
+    aspect-ratio:1158/1220;
+    max-width:132px;
+    flex:none;
+    margin:0!important;
+  }
+  #scene .aobai-photo{width:100%;height:100%;object-fit:contain}
+}
