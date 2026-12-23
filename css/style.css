@@ -10,3 +10,14 @@ footer{display:flex;justify-content:space-between;padding:0 25px 25px;color:#9f8
 @media(max-width:700px){.topbar{height:65px;padding:0 16px}.brand{font-size:12px}.brand small{font-size:7px}.music-button{padding:9px 12px;font-size:10px}.hero{min-height:auto;min-height:100svh;padding:100px 24px 75px;grid-template-columns:1fr;gap:30px;text-align:center}.hero-copy{order:1}.hero-photo-wrap{order:2;width:min(76%,310px);margin:0 auto 5px}.hero h1{font-size:clamp(45px,13vw,68px);margin:14px 0}.hero-sub{font-size:13px}.primary-button{margin-top:15px}.tiny-note{margin-top:14px}.stamp{width:70px;height:70px;font-size:10px;right:-18px}.scroll-hint{bottom:15px}.scene{padding:70px 18px}.section-heading{margin-bottom:28px}.character-row{gap:10px;align-items:center}.paper-character{transform:scale(.82);transform-origin:center;flex-basis:135px;width:135px;margin-left:-15px;margin-right:-10px}.speech-bubble{padding:13px;font-size:15px;min-height:100px}.speaker{font-size:11px}.dialogue-controls{margin-top:12px}.secondary-button{padding:9px 13px}.dialogue-footer{margin-top:18px}.choice-grid{grid-template-columns:repeat(2,1fr);gap:9px}.choice-card{min-height:135px;padding:15px 12px}.verdict-scene{padding-top:20px}.finale{margin:25px 12px 45px;padding:48px 18px}.finale-deco{font-size:8px;right:14px;top:14px}footer{padding:0 16px 20px;font-size:8px}}
 @media(max-width:370px){.character-row{display:block;text-align:center}.paper-character{margin:-5px auto 0;transform:scale(.78)}.speech-wrap{margin-top:-4px}.dialogue-controls{justify-content:center}.hero-photo-wrap{width:82%}.brand small{letter-spacing:.12em}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+
+
+/* Floating 林雪圣诞老人 reveal */
+.floating-photo-stage{position:relative;width:min(100%,310px);margin:25px auto 28px;padding:12px 12px 32px;background:#fff7e8;border:2px solid #e6c98e;border-radius:12px;box-shadow:0 12px 30px #41152b30;animation:floatSanta 3.2s ease-in-out infinite;transform-origin:50% 65%}
+.floating-santa-photo{display:block;width:100%;height:auto;max-height:390px;object-fit:cover;object-position:center 35%;border-radius:6px}
+@keyframes floatSanta{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-13px) rotate(2deg)}}
+.photo-tag{position:absolute;bottom:9px;left:0;right:0;text-align:center;color:#8e1835;font-size:11px;font-weight:900;letter-spacing:.08em}
+.float-star{position:absolute;z-index:2;color:#d39a24;font-size:30px;text-shadow:0 2px 5px #fff}
+.star-left{left:-19px;top:22%}.star-right{right:-18px;top:56%;font-size:25px}
+.gift-result{overflow:visible}
+@media(max-width:700px){.floating-photo-stage{width:min(88%,290px);margin:22px auto 26px}.floating-santa-photo{max-height:350px}.gift-result{padding:21px 16px}}

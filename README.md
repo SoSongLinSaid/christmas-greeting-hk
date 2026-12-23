@@ -27,3 +27,10 @@ The website does not include copyrighted music. The music button and the main en
 5. Wait for deployment, then open the published URL on your phone.
 
 No backend or build step is required.
+
+
+## Latest update
+- The opened Christmas letter/reveal now features the supplied 林雪圣诞老人 photo as a floating portrait.
+- Scene 1 dialogue has stronger Hong Kong-style workplace, money, and late-night scrolling jokes.
+- Scene 2 choices have punchier Malaysian Chinese / Cantonese-flavoured roasts.
+- The supplied portrait is stored at `assets/images/lin-snow-santa.jpg`.

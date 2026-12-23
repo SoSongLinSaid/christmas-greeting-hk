@@ -8,10 +8,12 @@ const lineCount = document.getElementById("lineCount");
 const mouth = document.getElementById("aobaiMouth");
 
 const dialogue = [
-  "今年有冇乖乖？讲真话，唔好逼我查账。",
-  "我睇你个样就知：今年又系『下个月一定开始储钱』。",
-  "唔紧要，做人最紧要开心。钱无咗可以再赚，假期无咗就真系无。",
-  "好啦，准你过关。记住：圣诞可以乱过，礼物唔可以唔收！"
+  "今年有冇乖乖？讲真话。我手上有你全年消费记录，唔好扮清高。",
+  "你年头话要存钱，年中话要奖励自己，年尾话：明年先啦。你个储蓄计划系咪用农历计算？",
+  "返工就话自己系公司栋梁；一到开会，个镜头即刻坏。你唔系远程办公，你系远程失踪。",
+  "老板叫你有问题随时搵佢。你真系搵佢，佢就随时唔得闲。呢个叫量子管理。",
+  "你话今年要早睡，结果凌晨两点仲喺度刷短视频。手机电量都比你人生目标更有续航。",
+  "算啦，圣诞节唔审你啦。礼物照收，明年继续努力扮大人！"
 ];
 let dialogueIndex = 0;
 let musicStarted = false;
@@ -79,7 +81,7 @@ document.querySelectorAll(".choice-card").forEach((card) => {
 document.getElementById("giftButton").addEventListener("click", () => {
   const result = document.getElementById("giftResult");
   result.hidden = false;
-  document.getElementById("giftButton").textContent = "🎁 礼物已拆开";
+  document.getElementById("giftButton").textContent = "✉️ 密函已阅 · 唔准退货";
   animateMouth(2200);
   result.scrollIntoView({ behavior: "smooth", block: "nearest" });
 });
